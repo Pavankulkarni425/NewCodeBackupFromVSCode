@@ -1,0 +1,11 @@
+{
+    "base": "./dist",
+    "conn_usestrictssl" : false,
+    "conn_server": "https://shjfsdap.scs.ae:44300",
+    "conn_client" : "100",
+    "conn_user": "RBEIDEV",
+    "conn_password": "home@123",
+    "abap_package": "$TMP",
+    "abap_bsp": "ZVSCODE_APP",
+    "abap_bsp_text": "UI5 upload through VSCode App"
+}

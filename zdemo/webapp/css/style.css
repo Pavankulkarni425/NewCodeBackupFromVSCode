@@ -1,0 +1,15 @@
+/* Global CSS file - must be loaded globally so popup (in static UI area) sees it */
+
+/* Base row background for this specific ComboBox popup */
+.myComboList .sapMListTbl .sapMLIB,
+.myComboList .sapMList .sapMListItem,
+.myComboItemE {
+  background-color: #dfdcdb;
+}
+
+/* Hover state */
+.myComboList .sapMListTbl .sapMLIB:hover,
+.myComboList .sapMList .sapMListItem:hover,
+.myComboItemE:hover {
+  background-color: #dfdcdb;
+}

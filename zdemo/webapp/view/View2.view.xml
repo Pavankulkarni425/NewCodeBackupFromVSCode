@@ -1,0 +1,12 @@
+<mvc:View controllerName="com.sap.fiori.zdemo.controller.View2" 
+xmlns:mvc="sap.ui.core.mvc" 
+xmlns="sap.m" 
+xmlns:core="sap.ui.core"
+displayBlock="true" 
+height="100%" 
+busyIndicatorDelay="0">
+	<Page title="Welcome To View 2">
+		<content>
+		</content>
+	</Page>
+</mvc:View>

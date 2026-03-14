@@ -1,0 +1,127 @@
+<mvc:View controllerName="com.kuka.fiori.ydemokapaplanning.controller.View1"
+   xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:tab="sap.ui.table"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:viz="sap.viz.ui5.controls"
+    xmlns:layout="sap.ui.layout"
+    xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds"
+    xmlns:viz.data="sap.viz.ui5.data" height="100%">
+    <f:DynamicPage headerExpanded="{/headerExpanded}">
+        <f:header>
+            <f:DynamicPageHeader>
+                <f:content>
+                    <fb:FilterBar id="filterbar" persistencyKey="myPersKey" useToolbar="false" search=".onSearch" filterChange=".onFilterChange" afterVariantLoad=".onAfterVariantLoad">
+                        <fb:filterGroupItems>
+                            <fb:FilterGroupItem name="PlanningVersion" label="Planning Version" groupName="Group1" visibleInFilterBar="true">
+                                <fb:control>
+                                    <ComboBox name="Name" selectionChange=".onSelectionChange" items="{
+												path: 'oModelData>/PlanningVersionList',
+												templateShareable: true
+											}">
+                                        <core:Item key="{oModelData>Key}" text="{oModelData>Text}"/>
+                                    </ComboBox>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem name="Resource" label="Resource" groupName="Group1" visibleInFilterBar="true">
+                                <fb:control>
+                                    <ComboBox name="Resource" selectionChange=".onSelectionChangeResource" items="{
+												path: 'oModelData>/ResourceList',
+												templateShareable: true
+											}">
+                                        <core:Item key="{oModelData>Key}" text="{oModelData>Text}"/>
+                                    </ComboBox>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem name="Period" label="Period" groupName="Group2" visibleInFilterBar="true">
+                                <fb:control>
+                                    <ComboBox name="SupplierName" selectionChange=".onSelectionChange" items="{
+												path: 'oModelData>/TimePeriod',
+												templateShareable: true
+											}">
+                                        <core:Item key="{oModelData>Key}" text="{oModelData>Text}"/>
+                                    </ComboBox>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem name="TimeProfile" label="Time Profile" groupName="Group2" visibleInFilterBar="true">
+                                <fb:control>
+                                    <ComboBox name="SupplierName" selectionChange=".onSelectionChange" items="{
+												path: 'oModelData>/TimeProfile',
+												templateShareable: true
+											}">
+                                        <core:Item key="{oModelData>Key}" text="{oModelData>Text}"/>
+                                    </ComboBox>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem name="ResGroup" label="Res. Group" groupName="Group2" visibleInFilterBar="true">
+                                <fb:control>
+                                    <ComboBox name="SupplierName" selectionChange=".onSelectionChange" items="{
+												path: 'oModelData>/ResGroupList',
+												templateShareable: true
+											}">
+                                        <core:Item key="{oModelData>Key}" text="{oModelData>Text}"/>
+                                    </ComboBox>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem name="Forecast" label="Forecast" groupName="Group2" visibleInFilterBar="true">
+                                <fb:control>
+                                    <CheckBox/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                        </fb:filterGroupItems>
+                    </fb:FilterBar>
+                </f:content>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+            <VBox>
+                <Panel expandable="true" headerText="{path: 'oModelData>/FilterSelctionData/Date',type: 'sap.ui.model.type.Date',formatOptions: { pattern: 'MMM dd, yyyy' }} - {oModelData>/FilterSelctionData/ResourceDecription}" expanded="true" class="sapUiSmallTinyMargin">
+                    <content>
+
+                        <layout:FixFlex id='chartFixFlex' minFlexSize="500">
+                            <layout:flexContent>
+                                <viz:VizFrame id="idVizFrame" uiConfig="{applicationSet:'fiori'}" height='100%' width="100%" vizType='stacked_combination' selectData="onSelectData" mousemove="onMouseMove" onmouseover="onMouseOver">
+                                    <viz:dataset>
+                                        <viz.data:FlattenedDataset data="{oModelData>/milk}">
+                                            <viz.data:dimensions>
+                                                <viz.data:DimensionDefinition name="Week" value="{oModelData>Week}" />
+                                            </viz.data:dimensions>
+                                            <viz.data:measures>
+                                                <viz.data:MeasureDefinition name="Capacity (h)" value="{oModelData>Capacity}" />
+                                                <viz.data:MeasureDefinition name="Open Forecast (h)" value="{oModelData>Open_Forecast}" />
+                                                <viz.data:MeasureDefinition name="Planned Orders (h)" value="{oModelData>Planned_Orders}" />
+                                            </viz.data:measures>
+                                        </viz.data:FlattenedDataset>
+                                    </viz:dataset>
+                                    <viz:feeds>
+                                        <viz.feeds:FeedItem uid="valueAxis" type="Measure" values="Capacity" />
+                                        <!-- <viz.feeds:FeedItem uid="valueAxis" type="Measure" values="Cost" /> -->
+                                        <viz.feeds:FeedItem id="feedCategoryAxis" uid="categoryAxis" type="Dimension" values="Week" />
+                                    </viz:feeds>
+                                    <!-- <viz:dependents>
+                                        <viz:Popover id="idPopOver"></viz:Popover>
+                                    </viz:dependents> -->
+                                </viz:VizFrame>
+                            </layout:flexContent>
+                        </layout:FixFlex>
+                    </content>
+                </Panel>
+                <Panel expandable="true" headerText="Data" expanded="true" class="sapUiSmallMarginTop">
+                    <headerToolbar>
+                        <OverflowToolbar>
+                            <Title text="Data"/>
+                            <ToolbarSpacer />
+                            <Button icon="sap-icon://excel-attachment" press="onExport"/>
+                        </OverflowToolbar>
+                    </headerToolbar>
+                    <content>
+                        <tab:Table id="idTable" rows="{/results}" selectionMode="Single" navigationMode="Paginator">
+                        </tab:Table>
+                    </content>
+                </Panel>
+            </VBox>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

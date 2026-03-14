@@ -1,0 +1,35 @@
+<mvc:View controllerName="com.sap.fiori.zdemo.controller.zdemoView1"
+   xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  displayBlock="true"
+  xmlns:data="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+
+  <Page title="ComboBox Styling Example">
+    <content>
+      <VBox class="sapUiSmallMargin">
+            <Label text="Styled ComboBox (only this one)" labelFor="myCombo" />
+            <ComboBox id="myCombo" placeholder="Choose..." width="300px" items="{/items}">
+              <!-- <items> -->
+                <core:ListItem key="{key}" text="{text}" data:currencyCode="{status}"/>
+				
+              <!-- </items> -->
+            </ComboBox>
+
+            <Label text="Regular ComboBox (unchanged)" labelFor="otherCombo" class="sapUiSmallMarginTop" />
+            <ComboBox id="otherCombo" placeholder="Choose..." width="300px" items="{/items}">
+              <items>
+                <core:Item key="{key}" text="{text}"/>
+              </items>
+            </ComboBox>
+
+<Label text="Clcik me"/>
+            <Button text="Open Dialog" press="onOpenDialog" />
+            <Label text="Nav To View 2"/>
+            <Button text="Nav To View 2" press="onNavToView2" />
+
+          </VBox>
+    </content>
+  </Page>
+
+</mvc:View>

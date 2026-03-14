@@ -1,0 +1,68 @@
+<mvc:View controllerName="com.sap.fiori.zfirefighter.controller.View1" 
+xmlns:mvc="sap.ui.core.mvc" 
+xmlns="sap.m" 
+xmlns:l="sap.ui.layout" 
+xmlns:f="sap.ui.layout.form">
+	<SplitApp id="SplitAppDemo" initialDetail="detail" initialMaster="master">
+		<detailPages>
+			<Page>
+				<content>
+					<ObjectHeader title="{oModelData>/NewDatainfo/title}" number="{oModelData>/NewDatainfo/number}" numberUnit="{oModelData>/NewDatainfo/unit}" intro="{oModelData>/NewDatainfo/intro}">
+						<attributes>
+							<ObjectAttribute text="{oModelData>/NewDatainfo/attributes/0/value}" />
+							<ObjectAttribute text="{oModelData>/NewDatainfo/attributes/1/value}" />
+						</attributes>
+						<statuses>
+							<ObjectStatus text="{oModelData>/NewDatainfo/statusText}" state="{oModelData>/NewDatainfo/statusState}" />
+						</statuses>
+					</ObjectHeader>
+					<VBox class="sapUiSmallMargin">
+					<f:SimpleForm id="SimpleFormDisplay471" editable="false" layout="ResponsiveGridLayout" title="Address" labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="1" emptySpanL="1" emptySpanM="1" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false" visible="{= ${oModelData>/SFVisible} === true ? true : false}">
+						<f:content>
+							<Label text="Name" />
+							<Text id="nameText" text="{oModelData>/NewEmpinfo/SupplierName}" />
+							<Label text="Street/No." />
+							<Text text="{oModelData>/NewEmpinfo/Street} {oModelData>/NewEmpinfo/HouseNumber}" />
+							<Label text="ZIP Code/City" />
+							<Text text="{oModelData>/NewEmpinfo/ZIPCode} {oModelData>/NewEmpinfo/City}" />
+							<Label text="Country" />
+							<Text id="countryText" text="{oModelData>/NewEmpinfo/Country}" />
+						</f:content>
+					</f:SimpleForm>
+				</VBox>
+				</content>
+				<footer>
+					<Toolbar>
+						<ToolbarSpacer />
+						<Button text="Accept" type="Accept" press=".onAcceptPress" />
+						<Button text="Reject" type="Reject" press=".onRejectPress" />
+					</Toolbar>
+				</footer>
+				
+			</Page>
+		</detailPages>
+		<masterPages>
+			<Page id="masterPage" title="Master Page">
+				<SearchField id="searchField" liveChange="onSearch" placeholder="Search Items" width="100%" />
+				<VBox>
+					<List items="{oModelData>/ItemList}" id="masterList">
+						<items>
+							<CustomListItem type="Active" press="onItemSelect">
+								<ObjectHeader title="{oModelData>title}" number="{oModelData>number}" numberUnit="{oModelData>unit}" intro="{oModelData>intro}" icon="{oModelData>icon}" attributes="{
+                                path: 'attributes',
+                                templateShareable: true }">
+									<attributes>
+										<ObjectAttribute text="{oModelData>value}" />
+									</attributes>
+									<statuses>
+										<ObjectStatus text="{oModelData>statusText}" state="{oModelData>statusState}" />
+									</statuses>
+								</ObjectHeader>
+							</CustomListItem>
+						</items>
+					</List>
+				</VBox>
+			</Page>
+		</masterPages>
+	</SplitApp>
+</mvc:View>

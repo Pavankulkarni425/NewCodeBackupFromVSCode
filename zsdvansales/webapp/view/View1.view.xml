@@ -1,0 +1,86 @@
+<View controllerName="com.sd.van.zsdvansales.controller.View1" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:f="sap.ui.layout.form" xmlns:l="sap.ui.layout">
+	<Page title="Van Mobile App">
+		<subHeader>
+			<Bar>
+				<contentLeft>
+					<Title text="{i18n>title}" />
+				</contentLeft>
+				<contentMiddle>
+				</contentMiddle>
+				<contentRight>
+					<SegmentedButton selectedKey="{oModelData>/Operation}" selectionChange="onSelectionChangeOperation">
+						<items>
+							<SegmentedButtonItem text="Create" key="Create" />
+							<SegmentedButtonItem text="Display" key="Display" />
+						</items>
+					</SegmentedButton>
+				</contentRight>
+			</Bar>
+		</subHeader>
+		<content>
+			<l:VerticalLayout class="sapUiContentPadding" width="100%">
+				<f:SimpleForm editable="true" layout="ResponsiveGridLayout" title="" labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="true" emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="4" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false" visible="{= ${oModelData>/Operation} === 'Display' ? true : false}">
+					<f:content>
+						<Label text="Sales Order" design="Bold" />
+						<Input value="{oModelData>/FormData/SalesOrderNo}" placeholder="Select Sales Order" showValueHelp="true" valueHelpRequest="onValueHelpRequestSalesOrder" />
+					</f:content>
+				</f:SimpleForm>
+				<f:SimpleForm editable="true" layout="ColumnLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="false">
+					<f:content>
+						<Label text="Sales Rep" design="Bold" />
+						<Input value="{oModelData>/FormData/SalesRep}" enabled="{= ${oModelData>/Operation} === 'Create' ? true : false}">
+						</Input>
+						<Label text="Customer" />
+						<Input value="{oModelData>/FormData/CustomerCode}" showValueHelp="true" valueHelpRequest="onValueHelpRequesCustomer" enabled="{= ${oModelData>/Operation} === 'Create' ? true : false}" />
+					</f:content>
+				</f:SimpleForm>
+				<Input placeholder="Search product" showSuggestion="true" showValueHelp="true" valueHelpRequest="onValueHelpRequest" visible="{= ${oModelData>/Operation} === 'Create' ? true : false}">
+				</Input>
+				<Table items="{oModelData>/MainProductList}" growingScrollToLoad="true" growing="true" sticky="HeaderToolbar,InfoToolbar,ColumnHeaders">
+					<columns>
+						<Column minScreenWidth="Tablet" demandPopin="true">
+							<Text text="{i18n>Material}" />
+						</Column>
+						<Column minScreenWidth="Tablet" demandPopin="true">
+							<Text text="{i18n>Description}" />
+						</Column>
+						<Column minScreenWidth="Tablet" demandPopin="true">
+							<Text text="{i18n>Stocks}" />
+						</Column>
+						<Column minScreenWidth="Tablet" demandPopin="true">
+							<Text text="{i18n>Quantity}" />
+						</Column>
+						<Column minScreenWidth="Tablet" demandPopin="true">
+							<Text text="{i18n>UoM}" />
+						</Column>
+						<Column minScreenWidth="Tablet" demandPopin="true">
+							<Text text="{i18n>DeliveryDate}" />
+						</Column>
+						<Column minScreenWidth="Tablet" demandPopin="true">
+							<Text text="{i18n>EAN}" />
+						</Column>
+						<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+							<Text text="{i18n>StorageLocation}" />
+						</Column>
+						<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+							<Text text="{i18n>Action}" />
+						</Column>
+					</columns>
+					<ColumnListItem vAlign="Middle">
+						<cells>
+							<Text text="{oModelData>Material}" />
+							<Text text="{oModelData>MaterialDesc}" />
+							<Text text="{oModelData>Stock}" />
+							<Input value="{oModelData>Quantity}" />
+							<Text text="{oModelData>Uom}" />
+							<DatePicker dateValue="{oModelData>DeliveryDate}" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" />
+							<Text text="{oModelData>Barcode}" />
+							<Text text="{oModelData>StorageLocation}" />
+							<Button icon="sap-icon://delete" press="onPressDelete" />
+						</cells>
+					</ColumnListItem>
+				</Table>
+			</l:VerticalLayout>
+		</content>
+	</Page>
+</View>

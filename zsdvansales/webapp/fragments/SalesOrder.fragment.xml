@@ -1,0 +1,30 @@
+<c:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:c="sap.ui.core">
+      <TableSelectDialog noDataText="NoData" title="SelectSalesOrder" search=".handleSearchSalesOrder" liveChange="handleSearchSalesOrder" confirm=".handleConfirmSalesOrder" cancel=".handleCloseSalesOrder" multiSelect="false" contentHeight="auto" contentWidth="40%">
+		<columns>
+			<Column minScreenWidth="Desktop" demandPopin="true">
+				<header>
+					<Text text="SalesDocument" />
+				</header>
+			</Column>
+			<Column minScreenWidth="Desktop" demandPopin="true">
+				<header>
+					<Text text="PONumber" />
+				</header>
+			</Column>
+			<Column minScreenWidth="Desktop" demandPopin="true">
+				<header>
+					<Text text="CreatedBy" />
+				</header>
+			</Column>
+		</columns>
+		<ColumnListItem vAlign="Middle">
+			<cells>
+				<Text text="{oModelData>Vbeln}" />
+				<Text text="{oModelData>Bstkd}" />
+                <Text text="{oModelData>Ernam}" />
+			</cells>
+		</ColumnListItem>
+	</TableSelectDialog>
+</c:FragmentDefinition>

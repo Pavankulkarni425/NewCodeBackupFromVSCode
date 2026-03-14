@@ -1,0 +1,91 @@
+<core:FragmentDefinition
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <!-- Dialog -->
+    <Dialog
+        id="idSelectDialog"
+        title="Select Planner"
+        contentWidth="30rem"
+        contentHeight="40rem"
+        draggable="true"
+        resizable="true">
+
+        <!-- CUSTOM HEADER -->
+        <customHeader>
+            <Toolbar>
+
+                <!-- LEFT SIDE BUTTON -->
+                <Button
+                    text="Select All"
+                    type="Transparent"
+                    press="onSelectAll" />
+
+                <ToolbarSpacer />
+
+                <!-- TITLE -->
+                <Title
+                    text="Select Planner"
+                    level="H2" />
+
+                <ToolbarSpacer />
+
+                <!-- OPTIONAL RIGHT BUTTON -->
+                <Button
+                    icon="sap-icon://decline"
+                    type="Transparent"
+                    press="onCancel" />
+            </Toolbar>
+        </customHeader>
+
+        <!-- SEARCH -->
+        <SearchField
+            liveChange="onLiveSearch"
+            placeholder="Search..."
+            width="100%" />
+
+        <!-- LIST -->
+        <List
+            id="idPlannerList"
+            mode="MultiSelect"
+            includeItemInSelection="true"
+            items="{
+                path: 'oModelData>/PlannerSet'
+            }">
+
+            <StandardListItem
+                title="{oModelData>Name}"
+                description="{oModelData>PlantText}"
+                info="{oModelData>Plant}"
+                selected="{oModelData>Selected}" />
+
+        </List>
+
+        <!-- Custom Footer -->
+        <footer>
+            <Toolbar>
+ <Button
+                    text="Select All"
+                    type="Transparent"
+                    press="onSelectAll" /> 
+                    <Button
+                    text="Deselect All"
+                    type="Transparent"
+                    press="onUnselectAll" />
+                <ToolbarSpacer />
+
+               
+
+                <Button
+                    text="Confirm"
+                    type="Emphasized"
+                    press="onConfirmSelection" />
+                     <Button
+                    text="Cancel"
+                    type="Transparent"
+                    press="onCancel" />
+            </Toolbar>
+        </footer>
+    </Dialog>
+</core:FragmentDefinition>
