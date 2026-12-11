@@ -1,0 +1,18 @@
+[
+  {
+    "StatusCode": "L0001",
+    "StatusText": "Open"
+  },
+  {
+    "StatusCode": "L0002",
+    "StatusText": "In Process"
+  },
+  {
+    "StatusCode": "L0003",
+    "StatusText": "Released"
+  },
+  {
+    "StatusCode": "L0004",
+    "StatusText": "Completed"
+  }
+]

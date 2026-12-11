@@ -1,0 +1,10 @@
+[
+  {
+    "StatusCode": "E0001",
+    "StatusText": "No Error"
+  },
+  {
+    "StatusCode": "E0002",
+    "StatusText": "Error"
+  }
+]

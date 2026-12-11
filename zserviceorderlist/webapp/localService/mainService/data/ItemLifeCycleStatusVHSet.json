@@ -1,0 +1,18 @@
+[
+  {
+    "StatusCode": "I0001",
+    "StatusText": "Open"
+  },
+  {
+    "StatusCode": "I0002",
+    "StatusText": "In Process"
+  },
+  {
+    "StatusCode": "I0003",
+    "StatusText": "Confirmed"
+  },
+  {
+    "StatusCode": "I0004",
+    "StatusText": "Completed"
+  }
+]

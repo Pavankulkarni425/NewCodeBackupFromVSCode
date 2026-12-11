@@ -1,0 +1,24 @@
+{
+  "name": "zserviceorderlist",
+  "version": "0.0.1",
+  "description": "Service Orders - freestyle SAPUI5 list report (Fiori Elements look & feel, OData V2)",
+  "keywords": [
+    "ui5",
+    "sapui5",
+    "smartfilterbar",
+    "smarttable"
+  ],
+  "main": "webapp/index.html",
+  "devDependencies": {
+    "@sap-ux/ui5-middleware-fe-mockserver": "2",
+    "@sap/ux-ui5-tooling": "1",
+    "@ui5/cli": "^4.0.0"
+  },
+  "scripts": {
+    "start": "fiori run --open \"index.html?sap-ui-xx-viewCache=false\"",
+    "start-mock": "fiori run --config ./ui5-mock.yaml --open \"index.html?sap-ui-xx-viewCache=false\"",
+    "build": "ui5 build --config=ui5.yaml --clean-dest --dest dist",
+    "deploy-config": "fiori add deploy-config"
+  },
+  "sapuxLayer": "CUSTOMER_BASE"
+}

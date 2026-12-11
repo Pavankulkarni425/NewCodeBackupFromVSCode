@@ -1,0 +1,112 @@
+<mvc:View
+    controllerName="zserviceorderlist.controller.ListReport"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:smartVariants="sap.ui.comp.smartvariants"
+    height="100%">
+
+    <App id="app">
+        <!-- fitContent="false": the page scrolls (not the table), as in a FE List Report with a responsive table -->
+        <f:DynamicPage
+            id="listReportPage"
+            fitContent="false"
+            headerExpanded="true"
+            showFooter="false">
+
+            <!-- ============ Title: page variant management (as in a FE List Report) ============ -->
+            <f:title>
+                <f:DynamicPageTitle id="pageTitle">
+                    <f:heading>
+                        <smartVariants:SmartVariantManagement
+                            id="pageVariant"
+                            persistencyKey="zserviceorderlist.PageVariant"
+                            showExecuteOnSelection="true"/>
+                    </f:heading>
+                    <!-- Filter summary shown when the header is collapsed -->
+                    <f:snappedContent>
+                        <Text id="filterSummarySnapped" wrapping="false"/>
+                    </f:snappedContent>
+                    <f:snappedTitleOnMobile>
+                        <Title text="{i18n>appTitle}"/>
+                    </f:snappedTitleOnMobile>
+                </f:DynamicPageTitle>
+            </f:title>
+
+            <!-- ============ Header: Smart Filter Bar (Go / Adapt Filters / Clear / Restore) ============ -->
+            <f:header>
+                <f:DynamicPageHeader id="pageHeader" pinnable="true">
+                    <smartFilterBar:SmartFilterBar
+                        id="smartFilterBar"
+                        entitySet="ServiceOrderItemSet"
+                        smartVariant="pageVariant"
+                        persistencyKey="zserviceorderlist.FilterBar"
+                        useToolbar="false"
+                        useDateRangeType="true"
+                        showClearOnFB="true"
+                        showRestoreOnFB="true"
+                        showFilterConfiguration="true"
+                        enableBasicSearch="false"
+                        assignedFiltersChanged=".onAssignedFiltersChanged">
+                        <smartFilterBar:controlConfiguration>
+                            <!-- Service Order ID first, as free multi-value input -->
+                            <smartFilterBar:ControlConfiguration
+                                key="ServiceOrder"
+                                index="0"
+                                visibleInAdvancedArea="true"/>
+                            <!-- Posting Date: dynamic dates (Today, Last 7 days, This year, ...) -->
+                            <smartFilterBar:ControlConfiguration
+                                key="PostingDate"
+                                visibleInAdvancedArea="true"
+                                conditionType="sap.ui.comp.config.condition.DateRangeType"/>
+                        </smartFilterBar:controlConfiguration>
+                    </smartFilterBar:SmartFilterBar>
+                </f:DynamicPageHeader>
+            </f:header>
+
+            <!-- ============ Content: Smart Table (settings, export, full screen, row count) ============ -->
+            <f:content>
+                <smartTable:SmartTable
+                    id="smartTable"
+                    entitySet="ServiceOrderItemSet"
+                    smartFilterId="smartFilterBar"
+                    smartVariant="pageVariant"
+                    persistencyKey="zserviceorderlist.Table"
+                    tableType="ResponsiveTable"
+                    header="{i18n>tableTitle}"
+                    showRowCount="true"
+                    useVariantManagement="true"
+                    useTablePersonalisation="true"
+                    showTablePersonalisation="true"
+                    useExportToExcel="true"
+                    exportType="UI5Client"
+                    showFullScreenButton="true"
+                    showDetailsButton="true"
+                    enableAutoBinding="false"
+                    requestAtLeastFields="ServiceOrder,ServiceOrderItem,ExecEmployeeSeq"
+                    placeToolbarInTable="true"
+                    beforeRebindTable=".onBeforeRebindTable"
+                    beforeExport=".onBeforeExport">
+
+                    <!-- The standard FE toolbar is generated: Title (count) | Settings | Export | Full screen.
+                         For own action buttons add <smartTable:customToolbar><OverflowToolbar>...</OverflowToolbar></smartTable:customToolbar>;
+                         the standard buttons are appended to it automatically. -->
+
+                    <!-- Responsive table (FE default): columns that do not fit pop in below the row ("Show Details" toggle)
+                         (controlled by UI.Importance in annotation.xml); 20 rows + "More" button. -->
+                    <Table
+                        id="responsiveTable"
+                        mode="MultiSelect"
+                        growing="true"
+                        growingThreshold="20"
+                        growingScrollToLoad="false"
+                        sticky="HeaderToolbar,ColumnHeaders"
+                        autoPopinMode="true"
+                        popinLayout="Block"/>
+                </smartTable:SmartTable>
+            </f:content>
+        </f:DynamicPage>
+    </App>
+</mvc:View>

@@ -1,0 +1,14 @@
+[
+  {
+    "ItemCategory": "SRVP",
+    "ItemCategoryText": "Service Product"
+  },
+  {
+    "ItemCategory": "SRVE",
+    "ItemCategoryText": "Expense Item"
+  },
+  {
+    "ItemCategory": "SRVM",
+    "ItemCategoryText": "Service Part"
+  }
+]

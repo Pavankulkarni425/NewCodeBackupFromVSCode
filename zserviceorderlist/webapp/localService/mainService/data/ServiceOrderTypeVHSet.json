@@ -1,0 +1,14 @@
+[
+  {
+    "ServiceOrderType": "SVO1",
+    "ServiceOrderTypeText": "Service Order"
+  },
+  {
+    "ServiceOrderType": "SVO2",
+    "ServiceOrderTypeText": "Repair Order"
+  },
+  {
+    "ServiceOrderType": "SVO3",
+    "ServiceOrderTypeText": "Maintenance Order"
+  }
+]

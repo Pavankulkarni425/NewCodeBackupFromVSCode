@@ -1,0 +1,18 @@
+[
+  {
+    "Priority": "1",
+    "PriorityText": "Very High"
+  },
+  {
+    "Priority": "2",
+    "PriorityText": "High"
+  },
+  {
+    "Priority": "3",
+    "PriorityText": "Medium"
+  },
+  {
+    "Priority": "4",
+    "PriorityText": "Low"
+  }
+]

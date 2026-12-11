@@ -1,0 +1,519 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Local annotations for the Service Orders list (OData V2 service ZSERVICE_ORDER_SRV).
+    They drive the Smart Filter Bar and Smart Table exactly like a Fiori Elements List Report:
+      UI.SelectionFields  -> filters shown in the filter bar by default ("Default Selection Field")
+      sap:filterable      -> (metadata) which fields can be added via "Adapt Filters" ("Selection")
+      UI.LineItem         -> columns visible initially; other "Result List" fields via table Settings
+      Common.Label        -> field labels
+      Common.ValueList    -> value helps / dropdowns
+      Common.Text         -> show "Description (Code)" for status fields
+-->
+<edmx:Edmx xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Version="4.0">
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/sap/ZSERVICE_ORDER_SRV/$metadata">
+        <edmx:Include Namespace="ZSERVICE_ORDER_SRV" Alias="SAP"/>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema xmlns="http://docs.oasis-open.org/odata/ns/edm" Namespace="zserviceorderlist.annotations">
+
+            <!-- ==================== Entity level: filter bar, table columns ==================== -->
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem">
+                <Annotation Term="UI.HeaderInfo">
+                    <Record Type="UI.HeaderInfoType">
+                        <PropertyValue Property="TypeName" String="Service Order Item"/>
+                        <PropertyValue Property="TypeNamePlural" String="Service Order Items"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="UI.SelectionFields">
+                    <Collection>
+                        <PropertyPath>ServiceOrder</PropertyPath>
+                        <PropertyPath>EmployeeResponsible</PropertyPath>
+                        <PropertyPath>ExecutionServiceEmployee</PropertyPath>
+                        <PropertyPath>ItemLifeCycleStatus</PropertyPath>
+                        <PropertyPath>PostingDate</PropertyPath>
+                        <PropertyPath>SalesOrganization</PropertyPath>
+                        <PropertyPath>ServiceTeam</PropertyPath>
+                        <PropertyPath>ItemCategory</PropertyPath>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="UI.LineItem">
+                    <Collection>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="ServiceOrder"/>
+                            <PropertyValue Property="Label" String="Service Order ID"/>
+                            <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="ServiceOrderDescription"/>
+                            <PropertyValue Property="Label" String="Service Order Description"/>
+                            <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Medium"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="ServiceOrderItem"/>
+                            <PropertyValue Property="Label" String="Item ID"/>
+                            <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="Product"/>
+                            <PropertyValue Property="Label" String="Product ID"/>
+                            <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Medium"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="ProductDescription"/>
+                            <PropertyValue Property="Label" String="Product Description"/>
+                            <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="ExecutionServiceEmployee"/>
+                            <PropertyValue Property="Label" String="Execution Service Employee"/>
+                            <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="Quantity"/>
+                            <PropertyValue Property="Label" String="Quantity"/>
+                            <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="ItemLifeCycleStatus"/>
+                            <PropertyValue Property="Label" String="Item Life Cycle Status"/>
+                            <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="PostingDate"/>
+                            <PropertyValue Property="Label" String="Posting Date"/>
+                            <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Medium"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="EmployeeResponsible"/>
+                            <PropertyValue Property="Label" String="Employee Responsible"/>
+                            <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="SoldToParty"/>
+                            <PropertyValue Property="Label" String="Sold-to Party"/>
+                            <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+
+            <!-- ==================== Property level: labels, texts, value helps ==================== -->
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/ServiceOrder">
+                <Annotation Term="Common.Label" String="Service Order ID"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/Categorization">
+                <Annotation Term="Common.Label" String="Categorization"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/ServiceOrderDescription">
+                <Annotation Term="Common.Label" String="Service Order Description"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/ErrorStatus">
+                <Annotation Term="Common.Label" String="Error Status"/>
+                <Annotation Term="Common.Text" Path="ErrorStatusText">
+                    <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextFirst"/>
+                </Annotation>
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="Label" String="Error Status"/>
+                        <PropertyValue Property="CollectionPath" String="ErrorStatusVHSet"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="ErrorStatus"/>
+                                    <PropertyValue Property="ValueListProperty" String="StatusCode"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="StatusText"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.ValueListWithFixedValues" Bool="true"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/DeliveryStatus">
+                <Annotation Term="Common.Label" String="Delivery Status"/>
+                <Annotation Term="Common.Text" Path="DeliveryStatusText">
+                    <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextFirst"/>
+                </Annotation>
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="Label" String="Delivery Status"/>
+                        <PropertyValue Property="CollectionPath" String="DeliveryStatusVHSet"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="DeliveryStatus"/>
+                                    <PropertyValue Property="ValueListProperty" String="StatusCode"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="StatusText"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.ValueListWithFixedValues" Bool="true"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/CreatedBy">
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/CancellationStatus">
+                <Annotation Term="Common.Label" String="Cancellation Status"/>
+                <Annotation Term="Common.Text" Path="CancellationStatusText">
+                    <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextFirst"/>
+                </Annotation>
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="Label" String="Cancellation Status"/>
+                        <PropertyValue Property="CollectionPath" String="CancellationStatusVHSet"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="CancellationStatus"/>
+                                    <PropertyValue Property="ValueListProperty" String="StatusCode"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="StatusText"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.ValueListWithFixedValues" Bool="true"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/Region">
+                <Annotation Term="Common.Label" String="Region"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/SoldToParty">
+                <Annotation Term="Common.Label" String="Sold-to Party"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/Country">
+                <Annotation Term="Common.Label" String="Country/Region"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/ShipToParty">
+                <Annotation Term="Common.Label" String="Ship-to Party"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/EmployeeResponsible">
+                <Annotation Term="Common.Label" String="Employee Responsible"/>
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="Label" String="Employee Responsible"/>
+                        <PropertyValue Property="CollectionPath" String="EmployeeVHSet"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="EmployeeResponsible"/>
+                                    <PropertyValue Property="ValueListProperty" String="Employee"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="EmployeeName"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/ExecutionServiceEmployee">
+                <Annotation Term="Common.Label" String="Execution Service Employee"/>
+                <Annotation Term="Common.Text" Path="ExecutionServiceEmployeeName">
+                    <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
+                </Annotation>
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="Label" String="Execution Service Employee"/>
+                        <PropertyValue Property="CollectionPath" String="EmployeeVHSet"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="ExecutionServiceEmployee"/>
+                                    <PropertyValue Property="ValueListProperty" String="Employee"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="EmployeeName"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/LifeCycleStatus">
+                <Annotation Term="Common.Label" String="Life Cycle Status"/>
+                <Annotation Term="Common.Text" Path="LifeCycleStatusText">
+                    <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextFirst"/>
+                </Annotation>
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="Label" String="Life Cycle Status"/>
+                        <PropertyValue Property="CollectionPath" String="LifeCycleStatusVHSet"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="LifeCycleStatus"/>
+                                    <PropertyValue Property="ValueListProperty" String="StatusCode"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="StatusText"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.ValueListWithFixedValues" Bool="true"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/ItemLifeCycleStatus">
+                <Annotation Term="Common.Label" String="Item Life Cycle Status"/>
+                <Annotation Term="Common.Text" Path="ItemLifeCycleStatusText">
+                    <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextFirst"/>
+                </Annotation>
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="Label" String="Item Life Cycle Status"/>
+                        <PropertyValue Property="CollectionPath" String="ItemLifeCycleStatusVHSet"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="ItemLifeCycleStatus"/>
+                                    <PropertyValue Property="ValueListProperty" String="StatusCode"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="StatusText"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.ValueListWithFixedValues" Bool="true"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/PostingDate">
+                <Annotation Term="Common.Label" String="Posting Date"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/Priority">
+                <Annotation Term="Common.Label" String="Priority"/>
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="Label" String="Priority"/>
+                        <PropertyValue Property="CollectionPath" String="PriorityVHSet"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="Priority"/>
+                                    <PropertyValue Property="ValueListProperty" String="Priority"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="PriorityText"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.ValueListWithFixedValues" Bool="true"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/ServiceOrderType">
+                <Annotation Term="Common.Label" String="Service Order Type"/>
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="Label" String="Service Order Type"/>
+                        <PropertyValue Property="CollectionPath" String="ServiceOrderTypeVHSet"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="ServiceOrderType"/>
+                                    <PropertyValue Property="ValueListProperty" String="ServiceOrderType"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="ServiceOrderTypeText"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.ValueListWithFixedValues" Bool="true"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/Equipment">
+                <Annotation Term="Common.Label" String="Equipment ID"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/ExternalReference">
+                <Annotation Term="Common.Label" String="External Reference"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/MaintenancePlan">
+                <Annotation Term="Common.Label" String="Maintenance Plan"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/MaintenanceItem">
+                <Annotation Term="Common.Label" String="Maintenance Item"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/SalesOrganization">
+                <Annotation Term="Common.Label" String="Sales Organization"/>
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="Label" String="Sales Organization"/>
+                        <PropertyValue Property="CollectionPath" String="SalesOrganizationVHSet"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="SalesOrganization"/>
+                                    <PropertyValue Property="ValueListProperty" String="SalesOrganization"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="SalesOrganizationName"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/SalesOffice">
+                <Annotation Term="Common.Label" String="Sales Office"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/SalesGroup">
+                <Annotation Term="Common.Label" String="Sales Group"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/Division">
+                <Annotation Term="Common.Label" String="Division"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/DistributionChannel">
+                <Annotation Term="Common.Label" String="Distribution Channel"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/ServiceTeam">
+                <Annotation Term="Common.Label" String="Service Team"/>
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="Label" String="Service Team"/>
+                        <PropertyValue Property="CollectionPath" String="ServiceTeamVHSet"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="ServiceTeam"/>
+                                    <PropertyValue Property="ValueListProperty" String="ServiceTeam"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="ServiceTeamName"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/ItemCategory">
+                <Annotation Term="Common.Label" String="Item Category"/>
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="Label" String="Item Category"/>
+                        <PropertyValue Property="CollectionPath" String="ItemCategoryVHSet"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="ItemCategory"/>
+                                    <PropertyValue Property="ValueListProperty" String="ItemCategory"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="ItemCategoryText"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/RequestedStartDate">
+                <Annotation Term="Common.Label" String="Requested Start Date"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/ServiceOrderItem">
+                <Annotation Term="Common.Label" String="Item ID"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/Product">
+                <Annotation Term="Common.Label" String="Product ID"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/ProductDescription">
+                <Annotation Term="Common.Label" String="Product Description"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/Quantity">
+                <Annotation Term="Common.Label" String="Quantity"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/Unit">
+                <Annotation Term="Common.Label" String="Unit"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/ErrorStatusText">
+                <Annotation Term="Common.Label" String="Error Status Description"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/DeliveryStatusText">
+                <Annotation Term="Common.Label" String="Delivery Status Description"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/CancellationStatusText">
+                <Annotation Term="Common.Label" String="Cancellation Status Description"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/LifeCycleStatusText">
+                <Annotation Term="Common.Label" String="Life Cycle Status Description"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/ItemLifeCycleStatusText">
+                <Annotation Term="Common.Label" String="Item Life Cycle Status Description"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/ExecutionServiceEmployeeName">
+                <Annotation Term="Common.Label" String="Execution Service Employee Name"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderItem/ExecEmployeeSeq">
+                <Annotation Term="Common.Label" String="Execution Employee Sequence"/>
+                <Annotation Term="UI.Hidden" Bool="true"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.StatusVH/StatusCode">
+                <Annotation Term="Common.Label" String="Status"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.StatusVH/StatusText">
+                <Annotation Term="Common.Label" String="Description"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.PriorityVH/Priority">
+                <Annotation Term="Common.Label" String="Priority"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.PriorityVH/PriorityText">
+                <Annotation Term="Common.Label" String="Description"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderTypeVH/ServiceOrderType">
+                <Annotation Term="Common.Label" String="Service Order Type"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceOrderTypeVH/ServiceOrderTypeText">
+                <Annotation Term="Common.Label" String="Description"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.SalesOrganizationVH/SalesOrganization">
+                <Annotation Term="Common.Label" String="Sales Organization"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.SalesOrganizationVH/SalesOrganizationName">
+                <Annotation Term="Common.Label" String="Name"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ItemCategoryVH/ItemCategory">
+                <Annotation Term="Common.Label" String="Item Category"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ItemCategoryVH/ItemCategoryText">
+                <Annotation Term="Common.Label" String="Description"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.EmployeeVH/Employee">
+                <Annotation Term="Common.Label" String="Employee"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.EmployeeVH/EmployeeName">
+                <Annotation Term="Common.Label" String="Name"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceTeamVH/ServiceTeam">
+                <Annotation Term="Common.Label" String="Service Team"/>
+            </Annotations>
+            <Annotations Target="ZSERVICE_ORDER_SRV.ServiceTeamVH/ServiceTeamName">
+                <Annotation Term="Common.Label" String="Name"/>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

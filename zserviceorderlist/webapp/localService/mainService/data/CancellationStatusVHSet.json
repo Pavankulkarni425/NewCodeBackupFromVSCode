@@ -1,0 +1,10 @@
+[
+  {
+    "StatusCode": "C0001",
+    "StatusText": "Not Cancelled"
+  },
+  {
+    "StatusCode": "C0002",
+    "StatusText": "Cancelled"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "ServiceTeam": "T100",
+    "ServiceTeamName": "Field Service North"
+  },
+  {
+    "ServiceTeam": "T200",
+    "ServiceTeamName": "Field Service South"
+  },
+  {
+    "ServiceTeam": "T300",
+    "ServiceTeamName": "Workshop Team"
+  }
+]

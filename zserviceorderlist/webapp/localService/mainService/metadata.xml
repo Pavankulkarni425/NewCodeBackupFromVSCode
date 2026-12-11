@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Local copy of the OData V2 metadata, used by the mock server (npm run start-mock).
+    Replace it with the $metadata of your real service once it exists, and keep the
+    property names in annotations/annotation.xml in sync with it.
+
+    One row = one service order ITEM, with the header fields flattened onto it
+    (that is what lets a single list show header + item columns from the field list).
+-->
+<edmx:Edmx Version="1.0"
+    xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx"
+    xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata"
+    xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZSERVICE_ORDER_SRV" xml:lang="en" sap:schema-version="1"
+            xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+
+            <!-- ===================== Main entity: Service Order Item ===================== -->
+            <EntityType Name="ServiceOrderItem" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ServiceOrder"/>
+                    <PropertyRef Name="ServiceOrderItem"/>
+                    <PropertyRef Name="ExecEmployeeSeq"/>
+                </Key>
+                <!-- Header fields -->
+                <Property Name="ServiceOrder" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase"/>
+                <Property Name="Categorization" Type="Edm.String" MaxLength="40"/>
+                <Property Name="ServiceOrderDescription" Type="Edm.String" MaxLength="40"/>
+                <Property Name="ErrorStatus" Type="Edm.String" MaxLength="5"/>
+                <Property Name="ErrorStatusText" Type="Edm.String" MaxLength="30" sap:filterable="false"/>
+                <Property Name="DeliveryStatus" Type="Edm.String" MaxLength="5"/>
+                <Property Name="DeliveryStatusText" Type="Edm.String" MaxLength="30" sap:filterable="false"/>
+                <Property Name="CreatedBy" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase"/>
+                <Property Name="CancellationStatus" Type="Edm.String" MaxLength="5"/>
+                <Property Name="CancellationStatusText" Type="Edm.String" MaxLength="30" sap:filterable="false"/>
+                <Property Name="Region" Type="Edm.String" MaxLength="3"/>
+                <Property Name="SoldToParty" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Country" Type="Edm.String" MaxLength="3"/>
+                <Property Name="ShipToParty" Type="Edm.String" MaxLength="10"/>
+                <Property Name="EmployeeResponsible" Type="Edm.String" MaxLength="10"/>
+                <Property Name="ExecutionServiceEmployee" Type="Edm.String" MaxLength="10"/>
+                <Property Name="ExecutionServiceEmployeeName" Type="Edm.String" MaxLength="80" sap:filterable="false"/>
+                <Property Name="LifeCycleStatus" Type="Edm.String" MaxLength="5"/>
+                <Property Name="LifeCycleStatusText" Type="Edm.String" MaxLength="30" sap:filterable="false"/>
+                <Property Name="PostingDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:filter-restriction="interval"/>
+                <Property Name="Priority" Type="Edm.String" MaxLength="1"/>
+                <Property Name="ServiceOrderType" Type="Edm.String" MaxLength="4"/>
+                <Property Name="Equipment" Type="Edm.String" MaxLength="18"/>
+                <Property Name="ExternalReference" Type="Edm.String" MaxLength="35"/>
+                <Property Name="MaintenancePlan" Type="Edm.String" MaxLength="12"/>
+                <Property Name="MaintenanceItem" Type="Edm.String" MaxLength="16"/>
+                <Property Name="SalesOrganization" Type="Edm.String" MaxLength="4"/>
+                <Property Name="SalesOffice" Type="Edm.String" MaxLength="4"/>
+                <Property Name="SalesGroup" Type="Edm.String" MaxLength="3"/>
+                <Property Name="Division" Type="Edm.String" MaxLength="2"/>
+                <Property Name="DistributionChannel" Type="Edm.String" MaxLength="2"/>
+                <Property Name="ServiceTeam" Type="Edm.String" MaxLength="10"/>
+                <!-- Item fields -->
+                <Property Name="ServiceOrderItem" Type="Edm.String" Nullable="false" MaxLength="6" sap:filterable="false"/>
+                <Property Name="ItemLifeCycleStatus" Type="Edm.String" MaxLength="5"/>
+                <Property Name="ItemLifeCycleStatusText" Type="Edm.String" MaxLength="30" sap:filterable="false"/>
+                <Property Name="ItemCategory" Type="Edm.String" MaxLength="4"/>
+                <Property Name="RequestedStartDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:filterable="false"/>
+                <Property Name="Product" Type="Edm.String" MaxLength="40" sap:filterable="false"/>
+                <Property Name="ProductDescription" Type="Edm.String" MaxLength="40" sap:filterable="false"/>
+                <!-- Execution employee sequence per order item (001, 002, ...): one row per execution service employee.
+                     Quantity is filled only in row 001 and is null in the others. -->
+                <Property Name="ExecEmployeeSeq" Type="Edm.String" Nullable="false" MaxLength="3" sap:filterable="false" sap:sortable="true"/>
+                <Property Name="Quantity" Type="Edm.Decimal" Nullable="true" Precision="13" Scale="3" sap:unit="Unit" sap:filterable="false"/>
+                <Property Name="Unit" Type="Edm.String" MaxLength="3" sap:semantics="unit-of-measure" sap:filterable="false"/>
+            </EntityType>
+
+            <!-- ===================== Value help entities ===================== -->
+            <EntityType Name="StatusVH" sap:content-version="1">
+                <Key><PropertyRef Name="StatusCode"/></Key>
+                <Property Name="StatusCode" Type="Edm.String" Nullable="false" MaxLength="5"/>
+                <Property Name="StatusText" Type="Edm.String" MaxLength="30"/>
+            </EntityType>
+            <EntityType Name="PriorityVH" sap:content-version="1">
+                <Key><PropertyRef Name="Priority"/></Key>
+                <Property Name="Priority" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="PriorityText" Type="Edm.String" MaxLength="30"/>
+            </EntityType>
+            <EntityType Name="ServiceOrderTypeVH" sap:content-version="1">
+                <Key><PropertyRef Name="ServiceOrderType"/></Key>
+                <Property Name="ServiceOrderType" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="ServiceOrderTypeText" Type="Edm.String" MaxLength="40"/>
+            </EntityType>
+            <EntityType Name="SalesOrganizationVH" sap:content-version="1">
+                <Key><PropertyRef Name="SalesOrganization"/></Key>
+                <Property Name="SalesOrganization" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="SalesOrganizationName" Type="Edm.String" MaxLength="40"/>
+            </EntityType>
+            <EntityType Name="ItemCategoryVH" sap:content-version="1">
+                <Key><PropertyRef Name="ItemCategory"/></Key>
+                <Property Name="ItemCategory" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="ItemCategoryText" Type="Edm.String" MaxLength="40"/>
+            </EntityType>
+            <EntityType Name="EmployeeVH" sap:content-version="1">
+                <Key><PropertyRef Name="Employee"/></Key>
+                <Property Name="Employee" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="EmployeeName" Type="Edm.String" MaxLength="80"/>
+            </EntityType>
+            <EntityType Name="ServiceTeamVH" sap:content-version="1">
+                <Key><PropertyRef Name="ServiceTeam"/></Key>
+                <Property Name="ServiceTeam" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="ServiceTeamName" Type="Edm.String" MaxLength="40"/>
+            </EntityType>
+
+            <EntityContainer Name="ZSERVICE_ORDER_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="ServiceOrderItemSet" EntityType="ZSERVICE_ORDER_SRV.ServiceOrderItem" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ErrorStatusVHSet" EntityType="ZSERVICE_ORDER_SRV.StatusVH" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="DeliveryStatusVHSet" EntityType="ZSERVICE_ORDER_SRV.StatusVH" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="CancellationStatusVHSet" EntityType="ZSERVICE_ORDER_SRV.StatusVH" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="LifeCycleStatusVHSet" EntityType="ZSERVICE_ORDER_SRV.StatusVH" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ItemLifeCycleStatusVHSet" EntityType="ZSERVICE_ORDER_SRV.StatusVH" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="PriorityVHSet" EntityType="ZSERVICE_ORDER_SRV.PriorityVH" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ServiceOrderTypeVHSet" EntityType="ZSERVICE_ORDER_SRV.ServiceOrderTypeVH" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="SalesOrganizationVHSet" EntityType="ZSERVICE_ORDER_SRV.SalesOrganizationVH" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ItemCategoryVHSet" EntityType="ZSERVICE_ORDER_SRV.ItemCategoryVH" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="EmployeeVHSet" EntityType="ZSERVICE_ORDER_SRV.EmployeeVH" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ServiceTeamVHSet" EntityType="ZSERVICE_ORDER_SRV.ServiceTeamVH" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+            </EntityContainer>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

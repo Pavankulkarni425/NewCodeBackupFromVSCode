@@ -1,0 +1,14 @@
+[
+  {
+    "SalesOrganization": "1010",
+    "SalesOrganizationName": "Sales Org. Germany"
+  },
+  {
+    "SalesOrganization": "1710",
+    "SalesOrganizationName": "Sales Org. US"
+  },
+  {
+    "SalesOrganization": "2910",
+    "SalesOrganizationName": "Sales Org. India"
+  }
+]

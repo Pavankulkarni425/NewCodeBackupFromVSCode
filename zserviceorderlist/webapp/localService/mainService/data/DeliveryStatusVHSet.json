@@ -1,0 +1,14 @@
+[
+  {
+    "StatusCode": "D0001",
+    "StatusText": "Not Delivered"
+  },
+  {
+    "StatusCode": "D0002",
+    "StatusText": "Partially Delivered"
+  },
+  {
+    "StatusCode": "D0003",
+    "StatusText": "Fully Delivered"
+  }
+]
